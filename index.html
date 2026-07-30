@@ -7,32 +7,49 @@
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
-  <h1>Tic Tac Toe</h1>
+  <main class="game">
+    <header class="game__header">
+      <h1>Tic Tac Toe</h1>
+      <p class="game__subtitle">Three in a row wins the round</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score score--x" id="scoreCardX">
+        <span class="score__label">Player X</span>
+        <span class="score__value" id="scoreX">0</span>
+      </div>
+      <div class="score score--draw">
+        <span class="score__label">Draws</span>
+        <span class="score__value" id="scoreDraw">0</span>
+      </div>
+      <div class="score score--o" id="scoreCardO">
+        <span class="score__label">Player O</span>
+        <span class="score__value" id="scoreO">0</span>
+      </div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite">
+      Player <span class="status__mark status__mark--x">X</span> starts
+    </p>
+
+    <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+      <button class="cell" type="button" data-index="0" role="gridcell" aria-label="Row 1, column 1"></button>
+      <button class="cell" type="button" data-index="1" role="gridcell" aria-label="Row 1, column 2"></button>
+      <button class="cell" type="button" data-index="2" role="gridcell" aria-label="Row 1, column 3"></button>
+      <button class="cell" type="button" data-index="3" role="gridcell" aria-label="Row 2, column 1"></button>
+      <button class="cell" type="button" data-index="4" role="gridcell" aria-label="Row 2, column 2"></button>
+      <button class="cell" type="button" data-index="5" role="gridcell" aria-label="Row 2, column 3"></button>
+      <button class="cell" type="button" data-index="6" role="gridcell" aria-label="Row 3, column 1"></button>
+      <button class="cell" type="button" data-index="7" role="gridcell" aria-label="Row 3, column 2"></button>
+      <button class="cell" type="button" data-index="8" role="gridcell" aria-label="Row 3, column 3"></button>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn--primary" type="button" id="newRound">New round</button>
+      <button class="btn btn--ghost" type="button" id="resetScores">Reset scores</button>
+    </div>
+  </main>
+
   <script src="script.js"></script>
-  <div class="container">
-    <table >
-      <tr>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()">
-        </button></td>
-      </tr>
-      <tr>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()">
-        </button></td>
-      </tr>
-      <tr>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()"></button></td>
-        <td><button onclick="displayResult()">
-        </button></td>
-      </tr>
-    </table>
-    
-  </div>
-  <input class='rest' type="button" value="Reset" onclick="resetGame()">
-  
 </body>
 </html>
